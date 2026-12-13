@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import {
   Pressable,
   RefreshControl,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -62,7 +61,7 @@ export default function StoreDashboardScreen() {
 
   const storeName = data?.storeName ?? store?.name ?? "Your store";
   const initials = user?.name?.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase() ?? "GM";
-  const monthOrders = (data as (StoreDashboard & { monthOrders?: number }) | null)?.monthOrders;
+  const monthOrders = data?.monthOrders;
 
   return (
     <Screen
