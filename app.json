@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Griha Pravesh CRM",
+    "slug": "griha-crm",
+    "version": "0.1.0",
+    "scheme": "griha-crm",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.grihapravesh.crm"
+    },
+    "android": {
+      "package": "com.grihapravesh.crm",
+      "adaptiveIcon": {
+        "backgroundColor": "#1E2126",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
