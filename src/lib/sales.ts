@@ -147,10 +147,13 @@ export type SaleRequest = {
 };
 
 export type StoreDashboard = {
+  storeId: string;
+  storeCode: string;
   storeName: string;
   todaySales: number;
   todayOrders: number;
   monthSales: number;
+  monthOrders: number;
   allTimeSales: number;
   allTimeOrders: number;
   lowStockCount: number;
