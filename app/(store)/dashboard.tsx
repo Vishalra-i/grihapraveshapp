@@ -113,7 +113,7 @@ export default function StoreDashboardScreen() {
             <Text style={styles.heroValue}>{formatMoney(data.todaySales)}</Text>
             <View style={styles.heroFooter}>
               <View style={styles.heroOrders}>
-                <Ionicons name="receipt-outline" size={15} color="#D7C5A8" />
+                <Ionicons name="receipt-outline" size={15} color="#C7D7F0" />
                 <Text style={styles.heroOrdersText}>{data.todayOrders} orders today</Text>
               </View>
               <Text style={styles.heroCaption}>Sales performance</Text>
