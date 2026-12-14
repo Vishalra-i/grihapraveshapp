@@ -85,10 +85,7 @@ export default function StoreDashboardScreen() {
           <Text style={styles.greetingTitle}>Good {getGreeting()}, {user?.name?.split(" ")[0] ?? "there"}</Text>
           <Text style={styles.greetingSub}>Here is your store's performance at a glance.</Text>
         </View>
-        <View style={styles.livePill}>
-          <View style={styles.liveDot} />
-          <Text style={styles.liveText}>LIVE</Text>
-        </View>
+        <Badge label="STORE MANAGER" tone="info" />
       </View>
 
       <View style={styles.sectionHeading}>
@@ -111,7 +108,7 @@ export default function StoreDashboardScreen() {
                 <Ionicons name="trending-up-outline" size={15} color={colors.gold} />
                 <Text style={styles.heroLabel}>TODAY'S REVENUE</Text>
               </View>
-              <Badge label="Today" tone="neutral" />
+              <Badge label="TODAY" tone="info" />
             </View>
             <Text style={styles.heroValue}>{formatMoney(data.todaySales)}</Text>
             <View style={styles.heroFooter}>
@@ -133,12 +130,16 @@ export default function StoreDashboardScreen() {
               value={formatMoney(data.monthSales)}
               hint={monthOrders === undefined ? "Monthly revenue" : `${monthOrders} orders`}
               accent="gold"
+              badge="MONTH TO DATE"
+              badgeTone="info"
             />
             <MetricCard
               icon="wallet-outline"
               label="All-time revenue"
               value={formatMoney(data.allTimeSales)}
               hint={`${data.allTimeOrders} total orders`}
+              badge="LIFETIME"
+              badgeTone="neutral"
             />
             <MetricCard
               icon="alert-circle-outline"
@@ -146,6 +147,8 @@ export default function StoreDashboardScreen() {
               value={String(data.lowStockCount)}
               hint="Items to replenish"
               accent={data.lowStockCount > 0 ? "warning" : "success"}
+              badge={data.lowStockCount > 0 ? "RESTOCK" : "HEALTHY"}
+              badgeTone={data.lowStockCount > 0 ? "warn" : "good"}
             />
             <MetricCard
               icon="layers-outline"
@@ -153,6 +156,8 @@ export default function StoreDashboardScreen() {
               value={String(data.negativeStockCount)}
               hint="Stock discrepancies"
               accent={data.negativeStockCount > 0 ? "danger" : "success"}
+              badge={data.negativeStockCount > 0 ? "CHECK" : "CLEAR"}
+              badgeTone={data.negativeStockCount > 0 ? "bad" : "good"}
             />
           </View>
 
@@ -337,19 +342,24 @@ export default function StoreDashboardScreen() {
   );
 }
 
-function MetricCard({ icon, label, value, hint, accent = "default" }: {
+function MetricCard({ icon, label, value, hint, accent = "default", badge, badgeTone = "neutral" }: {
   icon: IconName;
   label: string;
   value: string;
   hint: string;
   accent?: "default" | "gold" | "warning" | "danger" | "success";
+  badge?: string;
+  badgeTone?: "neutral" | "good" | "warn" | "bad" | "info";
 }) {
   const color = accent === "gold" ? colors.gold : accent === "warning" ? colors.warning : accent === "danger" ? colors.danger : accent === "success" ? colors.success : colors.charcoal;
-  const bg = accent === "warning" ? colors.warningBg : accent === "danger" ? colors.dangerBg : accent === "success" ? colors.successBg : colors.ivory;
+  const bg = accent === "warning" ? colors.warningBg : accent === "danger" ? colors.dangerBg : accent === "success" ? colors.successBg : "#EAF1FF";
   return (
     <View style={styles.metricCard}>
-      <View style={[styles.metricIcon, { backgroundColor: bg }]}>
-        <Ionicons name={icon} size={18} color={color} />
+      <View style={styles.metricTop}>
+        <View style={[styles.metricIcon, { backgroundColor: bg }]}>
+          <Ionicons name={icon} size={18} color={color} />
+        </View>
+        {badge ? <Badge label={badge} tone={badgeTone} /> : null}
       </View>
       <Text style={styles.metricLabel}>{label}</Text>
       <Text style={styles.metricValue} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>
@@ -398,39 +408,37 @@ const styles = StyleSheet.create({
   greeting: { flexDirection: "row", alignItems: "center", gap: spacing.sm, marginBottom: spacing.xl },
   greetingTitle: { fontSize: 23, lineHeight: 29, fontWeight: "800", letterSpacing: -0.5, color: colors.charcoal },
   greetingSub: { fontSize: 13, color: colors.muted, lineHeight: 19, marginTop: 4 },
-  livePill: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 9, paddingVertical: 6, borderRadius: 20, backgroundColor: colors.successBg },
-  liveDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.success },
-  liveText: { color: colors.success, fontSize: 9, fontWeight: "800", letterSpacing: 0.7 },
   sectionHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: spacing.sm, marginBottom: spacing.sm },
   sectionTitle: { fontSize: 18, fontWeight: "800", color: colors.charcoal, letterSpacing: -0.3 },
   sectionSub: { color: colors.muted, fontSize: 12, marginTop: 3 },
   iconButton: { width: 38, height: 38, borderRadius: 11, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" },
-  heroCard: { backgroundColor: colors.charcoal, borderRadius: 16, padding: spacing.xl, gap: spacing.sm, overflow: "hidden", marginBottom: spacing.md },
+  heroCard: { backgroundColor: colors.charcoal, borderRadius: 18, padding: spacing.xl, gap: spacing.sm, overflow: "hidden", marginBottom: spacing.md },
   heroTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   heroLabelWrap: { flexDirection: "row", alignItems: "center", gap: 7 },
-  heroLabel: { color: "#E2D5C1", fontSize: 10, letterSpacing: 1.3, fontWeight: "800" },
+  heroLabel: { color: "#DCE7FA", fontSize: 10, letterSpacing: 1.3, fontWeight: "800" },
   heroValue: { color: colors.white, fontSize: 32, fontWeight: "800", letterSpacing: -0.8, marginTop: 6 },
   heroFooter: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: spacing.md },
   heroOrders: { flexDirection: "row", alignItems: "center", gap: 7 },
-  heroOrdersText: { color: "#E9E1D5", fontSize: 12, fontWeight: "600" },
-  heroCaption: { color: "#B7B0A5", fontSize: 11 },
+  heroOrdersText: { color: "#E4ECF8", fontSize: 12, fontWeight: "600" },
+  heroCaption: { color: "#AFC0D8", fontSize: 11 },
   heroDecoration: { position: "absolute", right: 12, bottom: 14, opacity: 0.07, transform: [{ rotate: "-12deg" }] },
   metricsGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, marginBottom: spacing.lg },
-  metricCard: { flexBasis: "46%", flexGrow: 1, minWidth: 135, backgroundColor: colors.white, borderRadius: 13, padding: spacing.lg, borderWidth: 1, borderColor: colors.line, gap: 7 },
-  metricIcon: { width: 34, height: 34, borderRadius: 10, alignItems: "center", justifyContent: "center", marginBottom: 3 },
+  metricCard: { flexBasis: "46%", flexGrow: 1, minWidth: 135, backgroundColor: colors.white, borderRadius: 15, padding: spacing.lg, borderWidth: 1, borderColor: colors.line, gap: 7 },
+  metricTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 38, marginBottom: 3 },
+  metricIcon: { width: 36, height: 36, borderRadius: 11, alignItems: "center", justifyContent: "center" },
   metricLabel: { fontSize: 12, color: colors.muted, fontWeight: "600" },
   metricValue: { color: colors.charcoal, fontSize: 18, fontWeight: "800", letterSpacing: -0.4 },
   metricHint: { color: colors.muted, fontSize: 11 },
   actionsGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, marginBottom: spacing.lg },
-  actionTile: { width: "47%", flexGrow: 1, backgroundColor: colors.white, borderRadius: 13, padding: spacing.md, borderWidth: 1, borderColor: colors.line, gap: 5 },
+  actionTile: { width: "47%", flexGrow: 1, backgroundColor: colors.white, borderRadius: 14, padding: spacing.md, borderWidth: 1, borderColor: colors.line, gap: 5 },
   actionTilePrimary: { backgroundColor: colors.charcoal, borderColor: colors.charcoal },
   actionIcon: { width: 34, height: 34, borderRadius: 10, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center", marginBottom: 3 },
-  actionIconPrimary: { backgroundColor: "#343941" },
+  actionIconPrimary: { backgroundColor: "#263D60" },
   actionTitle: { color: colors.charcoal, fontSize: 14, fontWeight: "800" },
   actionTitlePrimary: { color: colors.white },
   actionDetail: { color: colors.muted, fontSize: 11 },
-  actionDetailPrimary: { color: "#D5D0C8" },
-  alertCard: { backgroundColor: colors.white, borderRadius: 13, padding: spacing.lg, borderWidth: 1, borderColor: "#EBCACA", marginBottom: spacing.lg },
+  actionDetailPrimary: { color: "#C7D4E8" },
+  alertCard: { backgroundColor: colors.white, borderRadius: 15, padding: spacing.lg, borderWidth: 1, borderColor: "#F4C9CE", marginBottom: spacing.lg },
   alertHeader: { flexDirection: "row", alignItems: "center", gap: spacing.sm, marginBottom: spacing.sm },
   alertIcon: { width: 36, height: 36, borderRadius: 10, alignItems: "center", justifyContent: "center" },
   alertTitle: { color: colors.charcoal, fontSize: 14, fontWeight: "800" },
@@ -441,14 +449,14 @@ const styles = StyleSheet.create({
   stockQty: { color: colors.charcoal, fontSize: 12, fontWeight: "800" },
   textAction: { flexDirection: "row", alignItems: "center", gap: 5, paddingVertical: 6, paddingLeft: 8 },
   textActionLabel: { color: colors.charcoal, fontSize: 12, fontWeight: "700" },
-  inventorySummary: { backgroundColor: colors.white, borderRadius: 13, paddingHorizontal: spacing.lg, borderWidth: 1, borderColor: colors.line, marginBottom: spacing.lg },
+  inventorySummary: { backgroundColor: colors.white, borderRadius: 15, paddingHorizontal: spacing.lg, borderWidth: 1, borderColor: colors.line, marginBottom: spacing.lg },
   inventoryStat: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.md },
   inventoryIcon: { width: 36, height: 36, borderRadius: 10, alignItems: "center", justifyContent: "center" },
   inventoryLabel: { color: colors.charcoal, fontSize: 13, fontWeight: "800" },
   inventoryHint: { color: colors.muted, fontSize: 11, marginTop: 2 },
   inventoryCount: { fontSize: 21, fontWeight: "800" },
   emptyInline: { color: colors.muted, fontSize: 12, paddingVertical: spacing.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line },
-  invoiceCard: { backgroundColor: colors.white, borderRadius: 13, borderWidth: 1, borderColor: colors.line, paddingHorizontal: spacing.md, marginBottom: spacing.lg },
+  invoiceCard: { backgroundColor: colors.white, borderRadius: 15, borderWidth: 1, borderColor: colors.line, paddingHorizontal: spacing.md, marginBottom: spacing.lg },
   invoiceRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
   lastInvoiceRow: { borderBottomWidth: 0 },
   invoiceIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: colors.ivory, alignItems: "center", justifyContent: "center" },
@@ -466,7 +474,7 @@ const styles = StyleSheet.create({
   emptyActionText: { color: colors.charcoal, fontSize: 12, fontWeight: "800" },
   slowStockCard: { backgroundColor: colors.white, borderRadius: 13, padding: spacing.lg, borderWidth: 1, borderColor: colors.line, marginBottom: spacing.lg },
   pressed: { opacity: 0.78 },
-  loadingCard: { backgroundColor: colors.white, borderRadius: 14, borderWidth: 1, borderColor: colors.line, padding: spacing.xl, alignItems: "center", gap: spacing.md },
+  loadingCard: { backgroundColor: colors.white, borderRadius: 15, borderWidth: 1, borderColor: colors.line, padding: spacing.xl, alignItems: "center", gap: spacing.md },
   loadingTitle: { color: colors.charcoal, fontSize: 16, fontWeight: "800" },
   loadingText: { color: colors.muted, fontSize: 13, textAlign: "center" },
   footer: { alignItems: "center", paddingVertical: spacing.xl, gap: 4 },
