@@ -87,7 +87,7 @@ export default function SaleApprovalScreen() {
 }
 
 const styles = StyleSheet.create({
-  heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
+  heading: { fontSize: 15, fontWeight: "800", color: colors.charcoal },
   body: { fontSize: 14, color: colors.ink, lineHeight: 20 },
-  muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
+  muted: { fontSize: 12, color: colors.muted, lineHeight: 18 },
 });
