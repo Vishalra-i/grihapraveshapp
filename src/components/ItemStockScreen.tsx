@@ -172,7 +172,7 @@ function Choice({ label, active, onPress }: { label: string; active: boolean; on
 }
 
 const styles = StyleSheet.create({
-  headRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  headRow: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   qty: { fontSize: 26, fontWeight: "700", color: colors.charcoal },
   unit: { fontSize: 15, fontWeight: "500", color: colors.muted },
   heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
@@ -180,9 +180,9 @@ const styles = StyleSheet.create({
   muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
   body: { fontSize: 14, color: colors.ink, lineHeight: 20 },
   change: { fontSize: 18, fontWeight: "700" },
-  choiceRow: { flexDirection: "row", gap: spacing.sm },
-  choice: { flex: 1, borderWidth: 1, borderColor: colors.charcoal, paddingVertical: 10, alignItems: "center", borderRadius: 2 },
-  choiceActive: { backgroundColor: colors.charcoal },
-  choiceText: { fontSize: 14, fontWeight: "600", color: colors.charcoal },
+  choiceRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
+  choice: { flex: 1, minWidth: 110, borderWidth: 1, borderColor: colors.line, paddingVertical: 11, alignItems: "center", borderRadius: 10, backgroundColor: colors.white },
+  choiceActive: { backgroundColor: colors.charcoal, borderColor: colors.charcoal },
+  choiceText: { fontSize: 12, fontWeight: "700", color: colors.charcoal },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginVertical: spacing.sm },
 });
