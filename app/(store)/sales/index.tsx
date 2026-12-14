@@ -141,7 +141,7 @@ export default function SalesScreen() {
             </View>
             <View style={styles.openHint}>
               <Text style={styles.openHintText}>View invoice details</Text>
-              <Ionicons name="arrow-up-right" size={14} color={colors.gold} />
+              <Ionicons name="open-outline" size={14} color={colors.gold} />
             </View>
           </Pressable>
         ))}
