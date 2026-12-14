@@ -85,8 +85,8 @@ export default function CategoriesScreen() {
 }
 
 const styles = StyleSheet.create({
-  heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
-  row: { flexDirection: "row", alignItems: "center", gap: spacing.md, backgroundColor: colors.white, padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
-  name: { fontSize: 16, fontWeight: "700", color: colors.ink },
-  muted: { fontSize: 13, color: colors.muted },
+  heading: { fontSize: 15, fontWeight: "900", color: colors.charcoal },
+  row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, backgroundColor: colors.white, padding: spacing.lg, borderRadius: 14, borderWidth: 1, borderColor: colors.line, shadowColor: colors.charcoal, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.03, shadowRadius: 7, elevation: 1 },
+  name: { fontSize: 15, fontWeight: "800", color: colors.ink },
+  muted: { fontSize: 12, lineHeight: 18, color: colors.muted },
 });
