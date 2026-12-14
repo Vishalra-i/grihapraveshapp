@@ -125,10 +125,10 @@ const styles = StyleSheet.create({
   heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
   muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
   destRow: { gap: spacing.sm },
-  dest: { borderWidth: 1, borderColor: colors.charcoal, padding: spacing.md, backgroundColor: colors.white, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  destActive: { backgroundColor: colors.charcoal },
+  dest: { borderWidth: 1, borderColor: colors.line, borderRadius: 11, padding: spacing.md, backgroundColor: colors.white, flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  destActive: { backgroundColor: colors.charcoal, borderColor: colors.charcoal },
   destText: { fontSize: 15, fontWeight: "600", color: colors.charcoal },
   destCode: { fontSize: 12, fontWeight: "700", color: colors.muted },
-  itemRow: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: spacing.xs },
+  itemRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm },
   itemName: { fontSize: 15, fontWeight: "600", color: colors.ink },
 });
