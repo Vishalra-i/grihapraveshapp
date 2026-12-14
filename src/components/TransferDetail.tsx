@@ -120,10 +120,10 @@ export function TransferDetail({ id }: { id: string }) {
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  head: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
   muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
-  line: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
-  lineName: { fontSize: 15, fontWeight: "600", color: colors.ink },
+  line: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
+  lineName: { fontSize: 14, fontWeight: "700", color: colors.ink },
   qty: { fontSize: 15, fontWeight: "700", color: colors.charcoal },
 });
