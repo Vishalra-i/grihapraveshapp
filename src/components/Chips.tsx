@@ -29,8 +29,8 @@ export function Chips<T extends string>({ options, value, onChange }: {
 
 const styles = StyleSheet.create({
   row: { gap: spacing.sm, paddingVertical: spacing.xs },
-  chip: { borderWidth: 1, borderColor: colors.charcoal, paddingHorizontal: spacing.md, paddingVertical: 8, borderRadius: 2, backgroundColor: colors.white },
-  active: { backgroundColor: colors.charcoal },
-  text: { fontSize: 14, fontWeight: "600", color: colors.charcoal },
-  activeText: { color: colors.ivory },
+  chip: { borderWidth: 1, borderColor: colors.line, paddingHorizontal: spacing.md, paddingVertical: 8, borderRadius: 999, backgroundColor: colors.white },
+  active: { backgroundColor: colors.charcoal, borderColor: colors.charcoal },
+  text: { fontSize: 12, fontWeight: "700", color: colors.muted },
+  activeText: { color: colors.white },
 });
