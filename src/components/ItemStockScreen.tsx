@@ -173,11 +173,11 @@ function Choice({ label, active, onPress }: { label: string; active: boolean; on
 
 const styles = StyleSheet.create({
   headRow: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
-  qty: { fontSize: 26, fontWeight: "700", color: colors.charcoal },
+  qty: { fontSize: 24, fontWeight: "900", color: colors.charcoal },
   unit: { fontSize: 15, fontWeight: "500", color: colors.muted },
-  heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
-  section: { fontSize: 18, fontWeight: "700", color: colors.charcoal, marginTop: spacing.md },
-  muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
+  heading: { fontSize: 15, fontWeight: "800", color: colors.charcoal },
+  section: { fontSize: 17, fontWeight: "900", color: colors.charcoal, marginTop: spacing.md },
+  muted: { fontSize: 12, color: colors.muted, lineHeight: 18 },
   body: { fontSize: 14, color: colors.ink, lineHeight: 20 },
   change: { fontSize: 18, fontWeight: "700" },
   choiceRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
