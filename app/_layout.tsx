@@ -12,6 +12,7 @@ export default function RootLayout() {
           headerTintColor: colors.charcoal,
           headerStyle: { backgroundColor: colors.ivory },
           headerShadowVisible: false,
+          headerTitleStyle: { fontWeight: "800" },
           contentStyle: { backgroundColor: colors.ivory },
         }}
       >
