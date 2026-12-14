@@ -124,13 +124,13 @@ export default function NewPurchaseScreen() {
 }
 
 const styles = StyleSheet.create({
-  heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
-  itemRow: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
-  picked: { backgroundColor: colors.warningBg },
-  itemName: { fontSize: 15, fontWeight: "600", color: colors.ink },
-  muted: { fontSize: 13, color: colors.muted },
+  heading: { fontSize: 15, fontWeight: "900", color: colors.charcoal },
+  itemRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, paddingVertical: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
+  picked: { backgroundColor: colors.warningBg, borderRadius: 10, paddingHorizontal: spacing.sm },
+  itemName: { fontSize: 14, fontWeight: "800", color: colors.ink },
+  muted: { fontSize: 12, color: colors.muted, lineHeight: 18 },
   tick: { fontSize: 18, fontWeight: "700", color: colors.charcoal, width: 24, textAlign: "center" },
   lineBlock: { gap: spacing.xs, paddingBottom: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
-  pair: { flexDirection: "row", gap: spacing.sm },
+  pair: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   total: { fontSize: 18, fontWeight: "700", color: colors.charcoal },
 });
