@@ -213,14 +213,14 @@ function Choice({ label, active, onPress }: { label: string; active: boolean; on
 }
 
 const styles = StyleSheet.create({
-  cardTitle: { fontSize: 17, fontWeight: "700", color: colors.charcoal },
-  sectionTitle: { fontSize: 17, fontWeight: "700", color: colors.charcoal, marginTop: spacing.sm },
+  cardTitle: { fontSize: 16, fontWeight: "900", color: colors.charcoal },
+  sectionTitle: { fontSize: 16, fontWeight: "900", color: colors.charcoal, marginTop: spacing.sm },
   muted: { color: colors.muted, fontSize: 14 },
   choiceRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   choice: { flex: 1, minWidth: 110, borderWidth: 1, borderColor: colors.line, paddingVertical: 11, alignItems: "center", borderRadius: 10, backgroundColor: colors.white },
   choiceActive: { backgroundColor: colors.charcoal, borderColor: colors.charcoal },
   choiceText: { fontSize: 12, fontWeight: "700", color: colors.charcoal },
-  personHead: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm },
+  personHead: { flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start", gap: spacing.sm },
   personName: { fontSize: 15, fontWeight: "800", color: colors.ink },
   actions: { flexDirection: "row", gap: spacing.sm, flexWrap: "wrap" },
 });
