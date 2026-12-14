@@ -204,12 +204,12 @@ function Row({ cells, header, bold }: { cells: string[]; header?: boolean; bold?
 const styles = StyleSheet.create({
   heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
   muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
-  pair: { flexDirection: "row", gap: spacing.sm },
+  pair: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   badges: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
-  table: { minWidth: 520 },
+  table: { minWidth: 620, alignSelf: "stretch" },
   row: { flexDirection: "row", borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, paddingVertical: spacing.xs },
-  headerRow: { backgroundColor: "#ECE8E0" },
-  cell: { width: 110, fontSize: 13, color: colors.ink, paddingHorizontal: spacing.xs },
-  firstCell: { width: 170, fontWeight: "600" },
+  headerRow: { backgroundColor: "#EAF1FF", borderRadius: 8 },
+  cell: { width: 110, fontSize: 12, color: colors.ink, paddingHorizontal: spacing.xs, lineHeight: 18 },
+  firstCell: { width: 180, fontWeight: "700" },
   bold: { fontWeight: "700", color: colors.charcoal },
 });
