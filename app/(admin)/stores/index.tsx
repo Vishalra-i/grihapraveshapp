@@ -97,12 +97,12 @@ function NavButton({ label, onPress }: { label: string; onPress: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  navRow: { flexDirection: "row", gap: spacing.sm },
-  nav: { flex: 1, borderWidth: 1, borderColor: colors.charcoal, paddingVertical: 12, alignItems: "center", backgroundColor: colors.white },
-  navText: { fontSize: 14, fontWeight: "700", color: colors.charcoal },
+  navRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
+  nav: { flex: 1, minWidth: 125, borderWidth: 1, borderColor: colors.line, borderRadius: 10, paddingVertical: 12, alignItems: "center", backgroundColor: colors.white },
+  navText: { fontSize: 12, fontWeight: "800", color: colors.charcoal },
   body: { color: colors.muted, fontSize: 15, lineHeight: 21 },
-  item: { backgroundColor: colors.white, padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, gap: spacing.xs },
-  itemHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
-  itemName: { fontSize: 17, fontWeight: "700", color: colors.charcoal, flexShrink: 1 },
-  itemMeta: { fontSize: 14, color: colors.muted },
+  item: { backgroundColor: colors.white, padding: spacing.lg, borderRadius: 14, borderWidth: 1, borderColor: colors.line, gap: spacing.sm, shadowColor: colors.charcoal, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.035, shadowRadius: 7, elevation: 1 },
+  itemHead: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  itemName: { fontSize: 15, lineHeight: 21, fontWeight: "800", color: colors.charcoal, flexShrink: 1 },
+  itemMeta: { fontSize: 12, color: colors.muted },
 });
