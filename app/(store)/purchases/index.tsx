@@ -57,10 +57,10 @@ export default function PurchasesScreen() {
 const styles = StyleSheet.create({
   link: { alignItems: "center", paddingVertical: spacing.sm },
   linkText: { fontSize: 14, fontWeight: "700", color: colors.charcoal, textDecorationLine: "underline" },
-  item: { backgroundColor: colors.white, padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, gap: 4 },
-  head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  no: { fontSize: 15, fontWeight: "700", color: colors.charcoal },
-  amount: { fontSize: 15, fontWeight: "700", color: colors.charcoal },
-  name: { fontSize: 15, fontWeight: "600", color: colors.ink },
-  muted: { fontSize: 13, color: colors.muted },
+  item: { backgroundColor: colors.white, padding: spacing.lg, borderRadius: 14, borderWidth: 1, borderColor: colors.line, gap: spacing.sm, shadowColor: colors.charcoal, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.03, shadowRadius: 7, elevation: 1 },
+  head: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  no: { fontSize: 14, fontWeight: "900", color: colors.charcoal },
+  amount: { fontSize: 15, fontWeight: "900", color: colors.charcoal },
+  name: { fontSize: 14, fontWeight: "700", color: colors.ink },
+  muted: { fontSize: 12, lineHeight: 18, color: colors.muted },
 });
