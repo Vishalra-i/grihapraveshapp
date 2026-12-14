@@ -170,11 +170,11 @@ export default function CustomerScreen() {
 }
 
 const styles = StyleSheet.create({
-  heading: { fontSize: 15, fontWeight: "700", color: colors.charcoal },
+  heading: { fontSize: 15, fontWeight: "800", color: colors.charcoal },
   section: { fontSize: 18, fontWeight: "700", color: colors.charcoal, marginTop: spacing.md },
-  muted: { fontSize: 13, color: colors.muted },
-  row: { flexDirection: "row", alignItems: "center", gap: spacing.md, backgroundColor: colors.white, padding: spacing.md, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  muted: { fontSize: 12, color: colors.muted, lineHeight: 18 },
+  row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, backgroundColor: colors.white, padding: spacing.md, borderRadius: 12, borderWidth: 1, borderColor: colors.line },
   amount: { fontSize: 15, fontWeight: "700", color: colors.charcoal },
-  pair: { flexDirection: "row", gap: spacing.sm },
-  ledgerRow: { flexDirection: "row", alignItems: "flex-start", gap: spacing.md, backgroundColor: colors.white, padding: spacing.md, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  pair: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
+  ledgerRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start", gap: spacing.md, backgroundColor: colors.white, padding: spacing.md, borderRadius: 12, borderWidth: 1, borderColor: colors.line },
 });
