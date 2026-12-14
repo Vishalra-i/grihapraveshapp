@@ -102,12 +102,13 @@ export function Notice({ kind, children }: { kind: "error" | "success" | "info";
   );
 }
 
-export function Badge({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "good" | "warn" | "bad" }) {
+export function Badge({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "good" | "warn" | "bad" | "info" }) {
   const palette = {
-    neutral: { bg: "#ECE8E0", fg: colors.charcoal },
+    neutral: { bg: "#EEF2F7", fg: "#475569" },
     good: { bg: colors.successBg, fg: colors.success },
     warn: { bg: colors.warningBg, fg: colors.warning },
     bad: { bg: colors.dangerBg, fg: colors.danger },
+    info: { bg: "#EAF1FF", fg: colors.gold },
   }[tone];
   return (
     <View style={[styles.badge, { backgroundColor: palette.bg }]}>
@@ -140,21 +141,21 @@ export const styles = StyleSheet.create({
   title: { fontSize: 26, fontWeight: "700", color: colors.charcoal },
   subtitle: { fontSize: 15, color: colors.muted, marginBottom: spacing.sm, lineHeight: 21 },
   loader: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.ivory },
-  card: { backgroundColor: colors.white, borderRadius: 4, padding: spacing.lg, gap: spacing.sm, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  card: { backgroundColor: colors.white, borderRadius: 14, padding: spacing.lg, gap: spacing.sm, borderWidth: 1, borderColor: colors.line },
   cardTitle: { fontSize: 17, fontWeight: "700", color: colors.charcoal },
   body: { fontSize: 15, color: colors.muted, lineHeight: 21 },
   field: { gap: spacing.xs },
   label: { fontSize: 14, fontWeight: "600", color: colors.charcoal },
-  input: { borderWidth: 1, borderColor: "#CFC8B9", backgroundColor: colors.white, paddingHorizontal: spacing.md, paddingVertical: 12, fontSize: 16, color: colors.ink, borderRadius: 2 },
+  input: { borderWidth: 1, borderColor: colors.line, backgroundColor: colors.white, paddingHorizontal: spacing.md, paddingVertical: 12, fontSize: 16, color: colors.ink, borderRadius: 10 },
   inputError: { borderColor: colors.danger },
   fieldError: { color: colors.danger, fontSize: 13 },
   hint: { color: colors.muted, fontSize: 13 },
-  button: { borderWidth: 1, paddingVertical: 14, alignItems: "center", justifyContent: "center", minHeight: 50, borderRadius: 2 },
+  button: { borderWidth: 1, paddingVertical: 14, alignItems: "center", justifyContent: "center", minHeight: 50, borderRadius: 10 },
   buttonText: { fontSize: 16, fontWeight: "600" },
-  notice: { padding: spacing.md, borderRadius: 2 },
+  notice: { padding: spacing.md, borderRadius: 10 },
   noticeText: { fontSize: 14, lineHeight: 20 },
-  badge: { alignSelf: "flex-start", paddingHorizontal: spacing.sm, paddingVertical: 3, borderRadius: 2 },
-  badgeText: { fontSize: 12, fontWeight: "700" },
+  badge: { alignSelf: "flex-start", paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999 },
+  badgeText: { fontSize: 10, fontWeight: "800", letterSpacing: 0.25 },
   row: { flexDirection: "row", justifyContent: "space-between", gap: spacing.md, paddingVertical: spacing.xs },
   rowLabel: { color: colors.muted, fontSize: 14, flexShrink: 0 },
   rowValue: { color: colors.ink, fontSize: 14, fontWeight: "600", textAlign: "right", flexShrink: 1 },
