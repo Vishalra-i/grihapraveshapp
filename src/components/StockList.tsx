@@ -80,6 +80,6 @@ const styles = StyleSheet.create({
   itemHead: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, alignItems: "flex-start" },
   name: { fontSize: 15, lineHeight: 21, fontWeight: "800", color: colors.ink },
   muted: { fontSize: 12, lineHeight: 18, color: colors.muted },
-  qty: { fontSize: 18, fontWeight: "700", color: colors.charcoal },
+  qty: { fontSize: 17, fontWeight: "900", color: colors.charcoal },
   unit: { fontSize: 13, fontWeight: "500", color: colors.muted },
 });
