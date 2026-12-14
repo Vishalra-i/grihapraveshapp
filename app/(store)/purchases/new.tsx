@@ -132,5 +132,5 @@ const styles = StyleSheet.create({
   tick: { fontSize: 18, fontWeight: "700", color: colors.charcoal, width: 24, textAlign: "center" },
   lineBlock: { gap: spacing.xs, paddingBottom: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
   pair: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
-  total: { fontSize: 18, fontWeight: "700", color: colors.charcoal },
+  total: { fontSize: 18, fontWeight: "900", color: colors.charcoal, backgroundColor: "#EAF1FF", borderRadius: 10, padding: spacing.md },
 });
