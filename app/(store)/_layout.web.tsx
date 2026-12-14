@@ -35,7 +35,7 @@ function StoreWebShell() {
   const initials = user?.name?.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase() ?? "GP";
 
   return (
-    <View style={styles.shell}>
+    <View style={[styles.shell, !desktop && styles.shellCompact]}>
       {desktop ? (
         <View style={styles.sidebar}>
           <View style={styles.brand}>
@@ -112,6 +112,7 @@ function NavigationLink({ item, pathname, compact = false }: { item: NavItem; pa
 
 const styles = StyleSheet.create({
   shell: { flex: 1, minHeight: "100vh" as never, flexDirection: "row", backgroundColor: colors.ivory },
+  shellCompact: { flexDirection: "column" },
   sidebar: { width: 250, flexShrink: 0, backgroundColor: colors.charcoal, padding: spacing.lg, paddingTop: spacing.xl, gap: spacing.lg, minHeight: "100%" as never },
   brand: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingBottom: spacing.lg, borderBottomWidth: 1, borderBottomColor: "#344965" },
   brandMark: { width: 38, height: 38, borderRadius: 11, backgroundColor: "#2B4162", alignItems: "center", justifyContent: "center" },
