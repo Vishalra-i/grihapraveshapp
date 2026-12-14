@@ -7,6 +7,7 @@ import {
   Text,
   TextInput,
   View,
+  useWindowDimensions,
   type KeyboardTypeOptions,
   type TextInputProps,
 } from "react-native";
@@ -19,12 +20,22 @@ export function Screen({ title, subtitle, children, refreshControl }: {
   children: ReactNode;
   refreshControl?: React.ComponentProps<typeof ScrollView>["refreshControl"];
 }) {
+  const { width } = useWindowDimensions();
+  const pageMaxWidth = width >= 1280 ? 1180 : width >= 768 ? 900 : 640;
+
   return (
     <SafeAreaView style={styles.safe} edges={["bottom", "left", "right"]}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" refreshControl={refreshControl}>
-        {title ? <Text style={styles.title}>{title}</Text> : null}
-        {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-        {children}
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        refreshControl={refreshControl}
+      >
+        <View style={[styles.pageContent, { maxWidth: pageMaxWidth }]}>
+          {title ? <Text style={styles.title}>{title}</Text> : null}
+          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+          {children}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -137,11 +148,13 @@ export function ComingSoon({ title, text }: { title: string; text: string }) {
 
 export const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.ivory },
-  content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxl },
+  content: { flexGrow: 1, alignItems: "center", paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xxl },
+  scroll: { flex: 1, width: "100%" },
+  pageContent: { width: "100%", alignSelf: "center", gap: spacing.md },
   title: { fontSize: 26, fontWeight: "700", color: colors.charcoal },
   subtitle: { fontSize: 15, color: colors.muted, marginBottom: spacing.sm, lineHeight: 21 },
   loader: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.ivory },
-  card: { backgroundColor: colors.white, borderRadius: 14, padding: spacing.lg, gap: spacing.sm, borderWidth: 1, borderColor: colors.line },
+  card: { backgroundColor: colors.white, borderRadius: 16, padding: spacing.lg, gap: spacing.md, borderWidth: 1, borderColor: colors.line, shadowColor: "#142B4A", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.035, shadowRadius: 8, elevation: 1 },
   cardTitle: { fontSize: 17, fontWeight: "700", color: colors.charcoal },
   body: { fontSize: 15, color: colors.muted, lineHeight: 21 },
   field: { gap: spacing.xs },
@@ -156,7 +169,7 @@ export const styles = StyleSheet.create({
   noticeText: { fontSize: 14, lineHeight: 20 },
   badge: { alignSelf: "flex-start", paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999 },
   badgeText: { fontSize: 10, fontWeight: "800", letterSpacing: 0.25 },
-  row: { flexDirection: "row", justifyContent: "space-between", gap: spacing.md, paddingVertical: spacing.xs },
-  rowLabel: { color: colors.muted, fontSize: 14, flexShrink: 0 },
-  rowValue: { color: colors.ink, fontSize: 14, fontWeight: "600", textAlign: "right", flexShrink: 1 },
+  row: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: spacing.sm, paddingVertical: spacing.xs },
+  rowLabel: { color: colors.muted, fontSize: 13, flexShrink: 0 },
+  rowValue: { color: colors.ink, fontSize: 13, fontWeight: "700", textAlign: "right", flexShrink: 1, maxWidth: "68%" },
 });
