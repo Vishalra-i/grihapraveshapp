@@ -56,9 +56,9 @@ export default function PurchaseScreen() {
 
 const styles = StyleSheet.create({
   heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
-  line: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
-  name: { fontSize: 15, fontWeight: "600", color: colors.ink },
-  muted: { fontSize: 13, color: colors.muted },
-  amount: { fontSize: 15, fontWeight: "700", color: colors.charcoal },
+  line: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, paddingVertical: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
+  name: { fontSize: 14, fontWeight: "700", color: colors.ink },
+  muted: { fontSize: 12, lineHeight: 18, color: colors.muted },
+  amount: { fontSize: 14, fontWeight: "900", color: colors.charcoal },
   total: { flexDirection: "row", justifyContent: "space-between", paddingTop: spacing.md },
 });
