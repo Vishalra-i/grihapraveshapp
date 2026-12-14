@@ -10,7 +10,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "export:web": "expo export --platform web"
+    "vercel-build": "expo export "
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
@@ -35,6 +35,6 @@
     "react-native": "^0.88.2",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
-    "react-native-web": "~0.21.4"
+    "react-native-web": "^0.21.4"
   }
 }
