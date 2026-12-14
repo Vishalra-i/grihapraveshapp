@@ -90,7 +90,8 @@ function AdminLink({ item, pathname, compact = false }: { item: NavItem; pathnam
 }
 
 const styles = StyleSheet.create({
-  shell: { flex: 1, minHeight: "100vh" as never, backgroundColor: colors.ivory },
+  shell: { flex: 1, minHeight: "100vh" as never, flexDirection: "row", backgroundColor: colors.ivory },
+  shellCompact: { flexDirection: "column" },
   sidebar: { width: 250, flexShrink: 0, minHeight: "100%" as never, backgroundColor: colors.charcoal, padding: spacing.lg, paddingTop: spacing.xl, gap: spacing.lg },
   brand: { flexDirection: "row", alignItems: "center", gap: spacing.sm, borderBottomWidth: 1, borderBottomColor: "#344965", paddingBottom: spacing.lg },
   brandMark: { width: 38, height: 38, borderRadius: 11, backgroundColor: "#2B4162", alignItems: "center", justifyContent: "center" },
