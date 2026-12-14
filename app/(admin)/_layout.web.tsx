@@ -26,7 +26,7 @@ function AdminWebShell() {
   const desktop = width >= 980;
 
   return (
-    <View style={styles.shell}>
+    <View style={[styles.shell, !desktop && styles.shellCompact]}>
       {desktop ? (
         <View style={styles.sidebar}>
           <View style={styles.brand}>
