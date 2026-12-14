@@ -80,14 +80,14 @@ function Metric({ label, value, hint }: { label: string; value: string; hint?: s
 
 const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md },
-  metric: { flexBasis: "47%", flexGrow: 1, backgroundColor: colors.white, padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, gap: 4 },
+  metric: { flexBasis: "47%", flexGrow: 1, minWidth: 145, backgroundColor: colors.white, padding: spacing.lg, borderRadius: 14, borderWidth: 1, borderColor: colors.line, gap: 6, shadowColor: colors.charcoal, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.035, shadowRadius: 7, elevation: 1 },
   metricLabel: { fontSize: 13, color: colors.muted },
   metricValue: { fontSize: 20, fontWeight: "700", color: colors.charcoal },
   section: { fontSize: 18, fontWeight: "700", color: colors.charcoal, marginTop: spacing.md },
-  store: { backgroundColor: colors.white, padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, gap: 4 },
-  head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  name: { fontSize: 16, fontWeight: "700", color: colors.ink, flexShrink: 1 },
-  muted: { fontSize: 13, color: colors.muted },
+  store: { backgroundColor: colors.white, padding: spacing.lg, borderRadius: 14, borderWidth: 1, borderColor: colors.line, gap: 7, shadowColor: colors.charcoal, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.035, shadowRadius: 7, elevation: 1 },
+  head: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  name: { fontSize: 15, lineHeight: 21, fontWeight: "800", color: colors.ink, flexShrink: 1 },
+  muted: { fontSize: 12, lineHeight: 18, color: colors.muted },
   numbers: { gap: 2, marginTop: spacing.xs },
   body: { fontSize: 14, color: colors.ink },
 });
