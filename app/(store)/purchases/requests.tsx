@@ -138,7 +138,7 @@ export default function PurchaseRequestsScreen() {
 const styles = StyleSheet.create({
   heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
   head: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
-  body: { fontSize: 14, color: colors.ink },
+  body: { fontSize: 13, color: colors.ink, lineHeight: 19 },
   muted: { fontSize: 12, color: colors.muted, lineHeight: 18 },
   itemRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
   picked: { backgroundColor: colors.warningBg },
