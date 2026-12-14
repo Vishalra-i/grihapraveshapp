@@ -172,10 +172,10 @@ export default function StoreDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  cardTitle: { fontSize: 17, fontWeight: "700", color: colors.charcoal },
+  head: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  cardTitle: { fontSize: 16, fontWeight: "800", color: colors.charcoal },
   body: { fontSize: 14, color: colors.muted, lineHeight: 20 },
-  switchRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: spacing.xs },
+  switchRow: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.xs },
   switchLabel: { fontSize: 15, fontWeight: "600", color: colors.charcoal },
   section: { fontSize: 18, fontWeight: "700", color: colors.charcoal, marginTop: spacing.md },
 });
