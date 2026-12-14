@@ -151,11 +151,11 @@ export default function NewItemScreen() {
 }
 
 const styles = StyleSheet.create({
-  label: { fontSize: 14, fontWeight: "600", color: colors.charcoal, marginTop: spacing.xs },
-  heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
-  muted: { fontSize: 13, color: colors.muted },
-  storeBlock: { gap: spacing.xs, paddingTop: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line },
+  label: { fontSize: 13, fontWeight: "700", color: colors.charcoal, marginTop: spacing.xs },
+  heading: { fontSize: 15, fontWeight: "900", color: colors.charcoal },
+  muted: { fontSize: 12, lineHeight: 18, color: colors.muted },
+  storeBlock: { gap: spacing.xs, paddingTop: spacing.md, paddingHorizontal: spacing.md, paddingBottom: spacing.sm, borderWidth: 1, borderColor: colors.line, borderRadius: 12, backgroundColor: colors.ivory },
   storeName: { fontSize: 15, fontWeight: "700", color: colors.ink },
   code: { fontSize: 12, color: colors.muted },
-  pair: { flexDirection: "row", gap: spacing.sm },
+  pair: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
 });
