@@ -136,12 +136,12 @@ export default function PurchaseRequestsScreen() {
 }
 
 const styles = StyleSheet.create({
-  heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
+  heading: { fontSize: 15, fontWeight: "900", color: colors.charcoal },
   head: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   body: { fontSize: 13, color: colors.ink, lineHeight: 19 },
   muted: { fontSize: 12, color: colors.muted, lineHeight: 18 },
   itemRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
   picked: { backgroundColor: colors.warningBg },
-  itemName: { fontSize: 14, fontWeight: "700", color: colors.ink },
+  itemName: { fontSize: 14, fontWeight: "800", color: colors.ink },
   tick: { fontSize: 18, fontWeight: "700", color: colors.charcoal, width: 24, textAlign: "center" },
 });
