@@ -28,9 +28,11 @@ function StoreTabs() {
         headerTintColor: colors.charcoal,
         headerStyle: { backgroundColor: colors.ivory },
         headerShadowVisible: false,
-        tabBarActiveTintColor: colors.charcoal,
+        tabBarActiveTintColor: colors.gold,
         tabBarInactiveTintColor: colors.stone,
-        tabBarStyle: { backgroundColor: colors.white },
+        tabBarLabelStyle: { fontSize: 10, fontWeight: "700" },
+        tabBarItemStyle: { paddingVertical: 4 },
+        tabBarStyle: { backgroundColor: colors.white, borderTopColor: colors.line, borderTopWidth: 1, paddingTop: 5 },
       }}
     >
       <Tabs.Screen name="dashboard" options={{ title: "Dashboard", tabBarIcon: tab("grid-outline") }} />
