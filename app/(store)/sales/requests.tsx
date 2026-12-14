@@ -78,9 +78,9 @@ export default function SaleRequestsScreen() {
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
-  heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal, flexShrink: 1 },
-  body: { fontSize: 14, color: colors.ink },
-  muted: { fontSize: 13, color: colors.muted },
+  head: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  heading: { fontSize: 15, lineHeight: 21, fontWeight: "800", color: colors.charcoal, flexShrink: 1 },
+  body: { fontSize: 13, color: colors.ink, lineHeight: 19 },
+  muted: { fontSize: 12, color: colors.muted, lineHeight: 18 },
   link: { fontSize: 14, fontWeight: "700", color: colors.charcoal, textDecorationLine: "underline" },
 });
