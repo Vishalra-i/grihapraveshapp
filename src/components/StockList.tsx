@@ -76,10 +76,10 @@ export function StockList({ storeId, onSelect, refreshKey = 0 }: {
 const styles = StyleSheet.create({
   filterRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: spacing.xs },
   filterText: { fontSize: 14, color: colors.charcoal, fontWeight: "600" },
-  item: { backgroundColor: colors.white, padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
-  itemHead: { flexDirection: "row", gap: spacing.md, alignItems: "flex-start" },
-  name: { fontSize: 16, fontWeight: "700", color: colors.ink },
-  muted: { fontSize: 13, color: colors.muted },
+  item: { backgroundColor: colors.white, padding: spacing.lg, borderRadius: 14, borderWidth: 1, borderColor: colors.line, shadowColor: colors.charcoal, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.03, shadowRadius: 7, elevation: 1 },
+  itemHead: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, alignItems: "flex-start" },
+  name: { fontSize: 15, lineHeight: 21, fontWeight: "800", color: colors.ink },
+  muted: { fontSize: 12, lineHeight: 18, color: colors.muted },
   qty: { fontSize: 18, fontWeight: "700", color: colors.charcoal },
   unit: { fontSize: 13, fontWeight: "500", color: colors.muted },
 });
