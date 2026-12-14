@@ -121,9 +121,9 @@ export function TransferDetail({ id }: { id: string }) {
 
 const styles = StyleSheet.create({
   head: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
-  heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
-  muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
+  heading: { fontSize: 15, fontWeight: "800", color: colors.charcoal },
+  muted: { fontSize: 12, color: colors.muted, lineHeight: 18 },
   line: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
   lineName: { fontSize: 14, fontWeight: "700", color: colors.ink },
-  qty: { fontSize: 15, fontWeight: "700", color: colors.charcoal },
+  qty: { fontSize: 14, fontWeight: "900", color: colors.charcoal },
 });
