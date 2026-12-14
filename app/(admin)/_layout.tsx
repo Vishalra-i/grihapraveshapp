@@ -1,8 +1,11 @@
 import { Stack } from "expo-router";
+import { Platform } from "react-native";
+import AdminWebLayout from "@/components/AdminWebLayout";
 import { Guard } from "@/components/Guard";
 import { colors } from "@/lib/theme";
 
 export default function AdminLayout() {
+  if (Platform.OS === "web") return <AdminWebLayout />;
   return (
     <Guard allow={["superadmin"]}>
       <Stack
