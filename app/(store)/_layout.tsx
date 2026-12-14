@@ -1,4 +1,6 @@
 import { Tabs } from "expo-router";
+import { Platform } from "react-native";
+import StoreWebLayout from "@/components/StoreWebLayout";
 import { Ionicons } from "@expo/vector-icons";
 import { Guard } from "@/components/Guard";
 import { useAuth } from "@/lib/auth";
@@ -11,6 +13,7 @@ function tab(icon: IconName) {
 }
 
 export default function StoreLayout() {
+  if (Platform.OS === "web") return <StoreWebLayout />;
   return (
     <Guard allow={["storeManager", "associate"]}>
       <StoreTabs />
