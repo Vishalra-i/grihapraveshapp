@@ -83,9 +83,9 @@ export function TransferList({ defaultFilter = "all", onOpen, headerAction }: {
 }
 
 const styles = StyleSheet.create({
-  item: { backgroundColor: colors.white, padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, gap: spacing.xs },
-  head: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  no: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
-  route: { fontSize: 15, color: colors.ink, fontWeight: "600" },
-  muted: { fontSize: 13, color: colors.muted },
+  item: { backgroundColor: colors.white, padding: spacing.lg, borderRadius: 14, borderWidth: 1, borderColor: colors.line, gap: spacing.sm, shadowColor: colors.charcoal, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.03, shadowRadius: 7, elevation: 1 },
+  head: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  no: { fontSize: 14, fontWeight: "900", color: colors.charcoal },
+  route: { fontSize: 14, color: colors.ink, fontWeight: "700" },
+  muted: { fontSize: 12, color: colors.muted },
 });
