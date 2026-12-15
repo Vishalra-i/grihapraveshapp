@@ -1,6 +1,6 @@
 // API base URL is injected by Expo at build time.
 // Configure EXPO_PUBLIC_API_URL in Vercel Project Settings.
-const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
+const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL?.trim() || "https://grihapraveshapi-1.onrender.com";
 
 if (!configuredApiUrl) {
   throw new Error(
