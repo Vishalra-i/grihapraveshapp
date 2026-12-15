@@ -3,6 +3,7 @@ import { useAuth } from "@/lib/auth";
 import { homeFor } from "@/lib/routing";
 import { Loader } from "@/components/ui";
 
+
 export default function Index() {
   const { status, user } = useAuth();
   if (status === "loading") return <Loader />;

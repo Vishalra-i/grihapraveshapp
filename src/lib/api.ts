@@ -1,5 +1,7 @@
 import { API_URL } from "./config";
 
+console.log("API_URL", API_URL);
+
 export class ApiError extends Error {
   readonly status: number;
   readonly details: Record<string, string[]> | undefined;
