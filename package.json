@@ -10,7 +10,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "vercel-build": "expo export "
+    "vercel-build": "expo export --platform web"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
