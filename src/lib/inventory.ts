@@ -85,8 +85,10 @@ export function parseQuantityOrZero(input: string): { ok: true; value: number } 
   return { ok: true, value: Number(text) };
 }
 
-export function formatQty(value: number): string {
-  return String(Number(value.toFixed(3)));
+export function formatQty(value: number | string | null | undefined): string {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return "0";
+  return String(Number(n.toFixed(3)));
 }
 
 export function filterStock(rows: StockRow[], options: { search?: string; lowOnly?: boolean }): StockRow[] {
