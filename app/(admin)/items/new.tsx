@@ -30,6 +30,17 @@ export default function NewItemScreen() {
 
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [created, setCreated] = useState<{ id: string; name: string; sku: string } | null>(null);
+
+  // Clears the item details but keeps category, unit, prices and GST, so the next item is quick to add.
+  function addAnother() {
+    setCreated(null);
+    setSku("");
+    setName("");
+    setDescription("");
+    setOpening({});
+    setError("");
+  }
 
   useEffect(() => {
     (async () => {
@@ -95,7 +106,7 @@ export default function NewItemScreen() {
           openingStocks,
         },
       });
-      router.replace({ pathname: "/items/[id]", params: { id: result.item.id } });
+      setCreated({ id: result.item.id, name: name.trim(), sku: sku.trim() });
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -107,6 +118,13 @@ export default function NewItemScreen() {
     <Screen title="New item" subtitle="Only the admin adds items. Enter opening stock for each store that has this item.">
       <Stack.Screen options={{ title: "New item" }} />
       {error ? <Notice kind="error">{error}</Notice> : null}
+      {created ? (
+        <Card>
+          <Notice kind="success">Saved: {created.sku} {created.name}</Notice>
+          <PrimaryButton title="Add another item" onPress={addAnother} />
+          <PrimaryButton title="Open this item" variant="outline" onPress={() => router.push({ pathname: "/items/[id]", params: { id: created.id } })} />
+        </Card>
+      ) : null}
 
       <Card>
         <Field label="SKU" value={sku} onChangeText={setSku} autoCapitalize="characters" placeholder="GP-001" />
@@ -151,11 +169,11 @@ export default function NewItemScreen() {
 }
 
 const styles = StyleSheet.create({
-  label: { fontSize: 13, fontWeight: "700", color: colors.charcoal, marginTop: spacing.xs },
-  heading: { fontSize: 15, fontWeight: "900", color: colors.charcoal },
-  muted: { fontSize: 12, lineHeight: 18, color: colors.muted },
-  storeBlock: { gap: spacing.xs, paddingTop: spacing.md, paddingHorizontal: spacing.md, paddingBottom: spacing.sm, borderWidth: 1, borderColor: colors.line, borderRadius: 12, backgroundColor: colors.ivory },
+  label: { fontSize: 14, fontWeight: "600", color: colors.charcoal, marginTop: spacing.xs },
+  heading: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
+  muted: { fontSize: 13, color: colors.muted },
+  storeBlock: { gap: spacing.xs, paddingTop: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line },
   storeName: { fontSize: 15, fontWeight: "700", color: colors.ink },
   code: { fontSize: 12, color: colors.muted },
-  pair: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
+  pair: { flexDirection: "row", gap: spacing.sm },
 });

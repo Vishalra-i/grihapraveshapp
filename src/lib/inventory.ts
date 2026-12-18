@@ -128,3 +128,16 @@ export function storeName(directory: DirectoryStore[], id: string): string {
   const store = directory.find((s) => s.id === id);
   return store ? `${store.name} (${store.code})` : "Another store";
 }
+
+// Totals for a stock list. Cost value is only available when the purchase price is shown (superadmin).
+export function stockTotals(rows: StockRow[]): { items: number; quantity: number; saleValue: number; costValue: number | null; lowCount: number } {
+  const positive = (n: number) => Math.max(n, 0);
+  const hasCost = rows.some((r) => r.purchasePrice !== undefined);
+  return {
+    items: rows.length,
+    quantity: Math.round(rows.reduce((t, r) => t + r.quantity, 0) * 1000) / 1000,
+    saleValue: Math.round(rows.reduce((t, r) => t + positive(r.quantity) * r.salePrice, 0) * 100) / 100,
+    costValue: hasCost ? Math.round(rows.reduce((t, r) => t + positive(r.quantity) * (r.purchasePrice ?? 0), 0) * 100) / 100 : null,
+    lowCount: rows.filter((r) => r.isLow).length,
+  };
+}

@@ -7,12 +7,14 @@ import {
   Text,
   TextInput,
   View,
-  useWindowDimensions,
   type KeyboardTypeOptions,
   type TextInputProps,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 import { colors, spacing } from "@/lib/theme";
+
+
 
 export function Screen({ title, subtitle, children, refreshControl }: {
   title?: string;
@@ -20,22 +22,19 @@ export function Screen({ title, subtitle, children, refreshControl }: {
   children: ReactNode;
   refreshControl?: React.ComponentProps<typeof ScrollView>["refreshControl"];
 }) {
-  const { width } = useWindowDimensions();
-  const pageMaxWidth = width >= 1280 ? 1180 : width >= 768 ? 900 : 640;
-
+  const router = useRouter();
+  const canGoBack = router.canGoBack();
   return (
     <SafeAreaView style={styles.safe} edges={["bottom", "left", "right"]}>
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
-        refreshControl={refreshControl}
-      >
-        <View style={[styles.pageContent, { maxWidth: pageMaxWidth }]}>
-          {title ? <Text style={styles.title}>{title}</Text> : null}
-          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-          {children}
-        </View>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" refreshControl={refreshControl}>
+        {canGoBack ? (
+          <Pressable onPress={() => router.back()} accessibilityRole="button" style={styles.back}>
+            <Text style={styles.backText}>← Back</Text>
+          </Pressable>
+        ) : null}
+        {title ? <Text style={styles.title}>{title}</Text> : null}
+        {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+        {children}
       </ScrollView>
     </SafeAreaView>
   );
@@ -113,14 +112,14 @@ export function Notice({ kind, children }: { kind: "error" | "success" | "info";
   );
 }
 
-export function Badge({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "good" | "warn" | "bad" | "info" }) {
-  const palette = {
-    neutral: { bg: "#EEF2F7", fg: "#475569" },
+export function Badge({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "good" | "warn" | "bad" }) {
+  const palettes = {
+    neutral: { bg: "#ECE8E0", fg: colors.charcoal },
     good: { bg: colors.successBg, fg: colors.success },
     warn: { bg: colors.warningBg, fg: colors.warning },
     bad: { bg: colors.dangerBg, fg: colors.danger },
-    info: { bg: "#EAF1FF", fg: colors.gold },
-  }[tone];
+  };
+  const palette = palettes[tone] ?? palettes.neutral;
   return (
     <View style={[styles.badge, { backgroundColor: palette.bg }]}>
       <Text style={[styles.badgeText, { color: palette.fg }]}>{label}</Text>
@@ -148,28 +147,28 @@ export function ComingSoon({ title, text }: { title: string; text: string }) {
 
 export const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.ivory },
-  content: { flexGrow: 1, alignItems: "center", paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xxl },
-  scroll: { flex: 1, width: "100%" },
-  pageContent: { width: "100%", alignSelf: "center", gap: spacing.md },
+  back: { alignSelf: "flex-start", paddingVertical: spacing.xs, paddingRight: spacing.md },
+  backText: { fontSize: 15, fontWeight: "700", color: colors.charcoal },
+  content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxl },
   title: { fontSize: 26, fontWeight: "700", color: colors.charcoal },
   subtitle: { fontSize: 15, color: colors.muted, marginBottom: spacing.sm, lineHeight: 21 },
   loader: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.ivory },
-  card: { backgroundColor: colors.white, borderRadius: 16, padding: spacing.lg, gap: spacing.md, borderWidth: 1, borderColor: colors.line, shadowColor: "#142B4A", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.035, shadowRadius: 8, elevation: 1 },
+  card: { backgroundColor: colors.white, borderRadius: 4, padding: spacing.lg, gap: spacing.sm, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   cardTitle: { fontSize: 17, fontWeight: "700", color: colors.charcoal },
   body: { fontSize: 15, color: colors.muted, lineHeight: 21 },
   field: { gap: spacing.xs },
   label: { fontSize: 14, fontWeight: "600", color: colors.charcoal },
-  input: { borderWidth: 1, borderColor: colors.line, backgroundColor: colors.white, paddingHorizontal: spacing.md, paddingVertical: 12, fontSize: 16, color: colors.ink, borderRadius: 10 },
+  input: { borderWidth: 1, borderColor: "#CFC8B9", backgroundColor: colors.white, paddingHorizontal: spacing.md, paddingVertical: 12, fontSize: 16, color: colors.ink, borderRadius: 2 },
   inputError: { borderColor: colors.danger },
   fieldError: { color: colors.danger, fontSize: 13 },
   hint: { color: colors.muted, fontSize: 13 },
-  button: { borderWidth: 1, paddingVertical: 14, alignItems: "center", justifyContent: "center", minHeight: 50, borderRadius: 10 },
+  button: { borderWidth: 1, paddingVertical: 14, alignItems: "center", justifyContent: "center", minHeight: 50, borderRadius: 2 },
   buttonText: { fontSize: 16, fontWeight: "600" },
-  notice: { padding: spacing.md, borderRadius: 10 },
+  notice: { padding: spacing.md, borderRadius: 2 },
   noticeText: { fontSize: 14, lineHeight: 20 },
-  badge: { alignSelf: "flex-start", paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999 },
-  badgeText: { fontSize: 10, fontWeight: "800", letterSpacing: 0.25 },
-  row: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: spacing.sm, paddingVertical: spacing.xs },
-  rowLabel: { color: colors.muted, fontSize: 13, flexShrink: 0 },
-  rowValue: { color: colors.ink, fontSize: 13, fontWeight: "700", textAlign: "right", flexShrink: 1, maxWidth: "68%" },
+  badge: { alignSelf: "flex-start", paddingHorizontal: spacing.sm, paddingVertical: 3, borderRadius: 2 },
+  badgeText: { fontSize: 12, fontWeight: "700" },
+  row: { flexDirection: "row", justifyContent: "space-between", gap: spacing.md, paddingVertical: spacing.xs },
+  rowLabel: { color: colors.muted, fontSize: 14, flexShrink: 0 },
+  rowValue: { color: colors.ink, fontSize: 14, fontWeight: "600", textAlign: "right", flexShrink: 1 },
 });

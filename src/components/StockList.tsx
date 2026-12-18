@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
 import { useAuth } from "@/lib/auth";
 import { api, errorMessage } from "@/lib/api";
-import { filterStock, formatQty, type StockRow } from "@/lib/inventory";
+import { filterStock, formatQty, stockTotals, type StockRow } from "@/lib/inventory";
+import { formatMoney } from "@/lib/sales";
 import { colors, spacing } from "@/lib/theme";
 import { Badge, Card, Field, Notice, Loader } from "./ui";
 
@@ -49,6 +50,17 @@ export function StockList({ storeId, onSelect, refreshKey = 0 }: {
         <Switch value={lowOnly} onValueChange={setLowOnly} trackColor={{ true: colors.gold, false: "#CFC8B9" }} />
       </View>
 
+      {rows && rows.length > 0 ? (
+        <Card>
+          <Text style={styles.totalsTitle}>Stock totals (all items)</Text>
+          <Text style={styles.muted}>{stockTotals(rows).items} items · {formatQty(stockTotals(rows).quantity)} boxes · {stockTotals(rows).lowCount} low</Text>
+          <Text style={styles.totalsLine}>Sale value {formatMoney(stockTotals(rows).saleValue)}</Text>
+          {stockTotals(rows).costValue !== null ? (
+            <Text style={styles.totalsLine}>Purchase value {formatMoney(stockTotals(rows).costValue ?? 0)}</Text>
+          ) : null}
+        </Card>
+      ) : null}
+
       {rows && visible.length === 0 ? (
         <Card>
           <Text style={styles.muted}>{rows.length === 0 ? "No items in the catalogue yet." : "No items match these filters."}</Text>
@@ -74,12 +86,14 @@ export function StockList({ storeId, onSelect, refreshKey = 0 }: {
 }
 
 const styles = StyleSheet.create({
+  totalsTitle: { fontSize: 15, fontWeight: "700", color: colors.charcoal },
+  totalsLine: { fontSize: 16, fontWeight: "700", color: colors.charcoal },
   filterRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: spacing.xs },
   filterText: { fontSize: 14, color: colors.charcoal, fontWeight: "600" },
-  item: { backgroundColor: colors.white, padding: spacing.lg, borderRadius: 14, borderWidth: 1, borderColor: colors.line, shadowColor: colors.charcoal, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.03, shadowRadius: 7, elevation: 1 },
-  itemHead: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, alignItems: "flex-start" },
-  name: { fontSize: 15, lineHeight: 21, fontWeight: "800", color: colors.ink },
-  muted: { fontSize: 12, lineHeight: 18, color: colors.muted },
-  qty: { fontSize: 17, fontWeight: "900", color: colors.charcoal },
+  item: { backgroundColor: colors.white, padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  itemHead: { flexDirection: "row", gap: spacing.md, alignItems: "flex-start" },
+  name: { fontSize: 16, fontWeight: "700", color: colors.ink },
+  muted: { fontSize: 13, color: colors.muted },
+  qty: { fontSize: 18, fontWeight: "700", color: colors.charcoal },
   unit: { fontSize: 13, fontWeight: "500", color: colors.muted },
 });
