@@ -55,6 +55,12 @@ export default function SalesScreen() {
         <Pressable onPress={() => router.push("/day-closing")} style={styles.link} accessibilityRole="button">
           <Text style={styles.linkText}>Day closing</Text>
         </Pressable>
+        <Pressable onPress={() => router.push("/expenses")} style={styles.link} accessibilityRole="button">
+          <Text style={styles.linkText}>Expenses</Text>
+        </Pressable>
+        <Pressable onPress={() => router.push("/monthly")} style={styles.link} accessibilityRole="button">
+          <Text style={styles.linkText}>Monthly closing</Text>
+        </Pressable>
         <Pressable onPress={() => router.push("/sales/requests")} style={styles.link} accessibilityRole="button">
           <Text style={styles.linkText}>Approval requests</Text>
         </Pressable>

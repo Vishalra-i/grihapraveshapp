@@ -13,7 +13,7 @@ import { Guard } from "@/components/Guard";
 type Summary = {
   date: string; cashSales: number; upiSales: number; cardSales: number; creditSales: number; creditPaidNow: number;
   paymentsCash: number; paymentsUpi: number; paymentsCard: number; totalCollected: number; expectedCash: number;
-  invoiceCount: number; cancelledCount: number;
+  invoiceCount: number; cancelledCount: number; cashExpenses: number; expenses: number;
 };
 
 type Closing = {
@@ -122,8 +122,10 @@ function DayClosingBody() {
 
           <Card>
             <Text style={styles.heading}>Cash in the drawer</Text>
+            <Row label="Cash sales" value={formatMoney(summary.cashSales)} />
+            <Row label="Cash payments received from customers" value={formatMoney(summary.paymentsCash)} />
+            <Row label="Less cash expenses paid today" value={`- ${formatMoney(summary.cashExpenses)}`} />
             <Row label="Expected cash" value={formatMoney(expected)} />
-            <Text style={styles.muted}>Expected = cash sales + cash payments received from customers.</Text>
 
             {closing ? (
               <>

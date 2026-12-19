@@ -60,7 +60,7 @@ describe("round-off input", () => {
 describe("estimates", () => {
   it("estimates a line with a percentage or an amount discount", () => {
     assert.equal(estimateLine({ quantity: 2, unitPrice: 118, discountType: "percent", discountValue: 10 }), 212.4);
-    assert.equal(estimateLine({ quantity: 2, unitPrice: 118, discountType: "amount", discountValue: 23.6 }), 212.4);
+    assert.equal(estimateLine({ quantity: 2, unitPrice: 118, discountType: "amount", discountValue: 11.8 }), 212.4);
   });
 
   it("adds auto round-off to the nearest rupee, or a manual amount", () => {

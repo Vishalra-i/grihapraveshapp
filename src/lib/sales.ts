@@ -147,13 +147,10 @@ export type SaleRequest = {
 };
 
 export type StoreDashboard = {
-  storeId: string;
-  storeCode: string;
   storeName: string;
   todaySales: number;
   todayOrders: number;
   monthSales: number;
-  monthOrders: number;
   allTimeSales: number;
   allTimeOrders: number;
   lowStockCount: number;
@@ -196,18 +193,18 @@ export function parseDiscount(text: string, maxPercent: number): { ok: true; val
 
 export type DiscountType = "percent" | "amount";
 
-// A fixed rupee discount typed by the user, not above the line value. The store's percentage limit is checked too.
+// A fixed rupee discount typed per box, not above the box price. The store's percentage limit is checked too.
 export function parseDiscountAmount(
   text: string,
-  lineValue: number,
+  boxPrice: number,
   maxPercent: number,
 ): { ok: true; value: number } | { ok: false; error: string } {
   const trimmed = text.trim();
   if (trimmed === "") return { ok: true, value: 0 };
-  if (!/^\d{1,9}(\.\d{1,2})?$/.test(trimmed)) return { ok: false, error: "Discount amount must be a number, e.g. 25 or 25.50" };
+  if (!/^\d{1,9}(\.\d{1,2})?$/.test(trimmed)) return { ok: false, error: "Discount per box must be a number, e.g. 25 or 25.50" };
   const value = Number(trimmed);
-  if (value > lineValue) return { ok: false, error: `Discount cannot be more than the line value (${formatMoney(lineValue)})` };
-  const percent = lineValue > 0 ? (value / lineValue) * 100 : 0;
+  if (value > boxPrice) return { ok: false, error: `Discount per box cannot be more than the box price (${formatMoney(boxPrice)})` };
+  const percent = boxPrice > 0 ? (value / boxPrice) * 100 : 0;
   if (percent > maxPercent + 1e-9) return { ok: false, error: `This discount is ${round2(percent)}%, above the ${maxPercent}% allowed for this store` };
   return { ok: true, value };
 }
@@ -226,10 +223,10 @@ function round2(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-// Amount of one line after its discount, before tax. Used for the on-screen estimate only.
+// Amount of one line after its discount, before tax. Amount discounts are per box. Used for the on-screen estimate only.
 export function estimateLine(line: { quantity: number; unitPrice: number; discountType: DiscountType; discountValue: number }): number {
   const gross = line.quantity * line.unitPrice;
-  const discount = line.discountType === "percent" ? (gross * line.discountValue) / 100 : line.discountValue;
+  const discount = line.discountType === "percent" ? (gross * line.discountValue) / 100 : line.discountValue * line.quantity;
   return round2(Math.max(gross - discount, 0));
 }
 
