@@ -1,7 +1,5 @@
 import { API_URL } from "./config";
 
-console.log("API_URL", API_URL);
-
 export class ApiError extends Error {
   readonly status: number;
   readonly details: Record<string, string[]> | undefined;
@@ -15,7 +13,7 @@ export class ApiError extends Error {
 }
 
 type RequestOptions = {
-  method?: "GET" | "POST" | "PATCH";
+  method?: "GET" | "POST" | "PATCH" | "DELETE";
   body?: unknown;
   token?: string | null;
 };
@@ -55,8 +53,11 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
 // Returns the first field error if there is one, otherwise the general message.
 export function errorMessage(error: unknown): string {
   if (error instanceof ApiError) {
-    const first = error.details ? Object.values(error.details).flat().find(Boolean) : undefined;
-    return first ?? error.message;
+    // Only text values are field messages. Other details (such as stock shortages) are lists of objects and must not be shown as text.
+    const fieldMessages = error.details
+      ? Object.values(error.details).flat().filter((v): v is string => typeof v === "string" && v.length > 0)
+      : [];
+    return fieldMessages[0] ?? error.message;
   }
   return "Something went wrong. Please try again.";
 }
