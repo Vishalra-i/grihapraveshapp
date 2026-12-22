@@ -263,3 +263,15 @@ export function formatMoney(value: number): string {
 export function invoiceStatusLabel(status: "active" | "cancelled"): string {
   return status === "active" ? "Active" : "Cancelled";
 }
+
+// Price of one box after its discount. Used to show the regular and discounted price side by side.
+// Returns null when the discount is empty or not a valid number.
+export function boxPriceAfterDiscount(boxPrice: number, discountType: DiscountType, discountText: string): number | null {
+  const trimmed = discountText.trim();
+  if (trimmed === "") return null;
+  const value = Number(trimmed);
+  if (Number.isNaN(value) || value < 0) return null;
+  const after = discountType === "percent" ? boxPrice * (1 - value / 100) : boxPrice - value;
+  if (after < 0) return null;
+  return Math.round(after * 100) / 100;
+}

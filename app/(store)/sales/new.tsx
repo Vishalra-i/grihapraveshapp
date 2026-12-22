@@ -5,7 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { api, errorMessage, ApiError } from "@/lib/api";
 import { filterStock, formatQty, parseQuantity, type StockRow } from "@/lib/inventory";
 import {
-  estimateSale, formatMoney, parseDiscount, parseDiscountAmount, parseRoundOff, PAYMENT_MODES, validateNewCustomer,
+  boxPriceAfterDiscount, estimateSale, formatMoney, parseDiscount, parseDiscountAmount, parseRoundOff, PAYMENT_MODES, validateNewCustomer,
   type Customer, type DiscountType, type PaymentMode,
 } from "@/lib/sales";
 import { colors, spacing } from "@/lib/theme";
@@ -77,7 +77,19 @@ export default function NewSaleScreen() {
     })();
   }, [token, user?.storeId]);
 
-  const visibleStock = useMemo(() => filterStock(stock ?? [], { search }), [stock, search]);
+  // Items are shown six at a time. Out-of-stock items are hidden unless the switch is on.
+  const PAGE = 6;
+  const [shown, setShown] = useState(PAGE);
+  const [showOutOfStock, setShowOutOfStock] = useState(false);
+  const allMatching = useMemo(
+    () => filterStock(stock ?? [], { search }).filter((r) => showOutOfStock || r.quantity > 0),
+    [stock, search, showOutOfStock],
+  );
+  const visibleStock = allMatching.slice(0, shown);
+
+  useEffect(() => {
+    setShown(PAGE);
+  }, [search, showOutOfStock]);
 
   const term = customerText.trim().toLowerCase();
   const suggestions = useMemo(() => {
@@ -320,6 +332,10 @@ export default function NewSaleScreen() {
       <Card>
         <Text style={styles.heading}>3. Items</Text>
         <Field label="Search items" value={search} onChangeText={setSearch} placeholder="Name or SKU" />
+        <View style={styles.switchRow}>
+          <Text style={styles.itemName}>Show out-of-stock items too</Text>
+          <Switch value={showOutOfStock} onValueChange={setShowOutOfStock} trackColor={{ true: colors.gold, false: "#CFC8B9" }} />
+        </View>
         {visibleStock.map((row) => {
           const picked = !!cart[row.itemId];
           return (
@@ -332,6 +348,10 @@ export default function NewSaleScreen() {
             </Pressable>
           );
         })}
+        {allMatching.length > shown ? (
+          <PrimaryButton title={`Show more (${allMatching.length - shown} left)`} variant="outline" onPress={() => setShown((n) => n + PAGE)} />
+        ) : null}
+        {allMatching.length === 0 ? <Text style={styles.muted}>No items to show. Turn on "Show out-of-stock items too" or change the search.</Text> : null}
       </Card>
 
       {lines.length > 0 ? (
@@ -340,6 +360,12 @@ export default function NewSaleScreen() {
           {lines.map((l) => (
             <View key={l.item.itemId} style={styles.lineBlock}>
               <Text style={styles.itemName}>{l.item.name}</Text>
+              <Text style={styles.muted}>Regular price ₹{l.item.salePrice} per {l.item.unit}</Text>
+              {boxPriceAfterDiscount(l.item.salePrice, l.discountType, l.discount) !== null ? (
+                <Text style={styles.discounted}>
+                  Discounted price ₹{boxPriceAfterDiscount(l.item.salePrice, l.discountType, l.discount)} per {l.item.unit}
+                </Text>
+              ) : null}
               <Field label={`Quantity (${l.item.unit})`} value={l.quantity} onChangeText={(v) => updateLine(l.item.itemId, { quantity: v })} keyboardType="decimal-pad" />
               <Text style={styles.label}>Discount</Text>
               <Chips options={DISCOUNT_TYPES} value={l.discountType} onChange={(v) => updateLine(l.item.itemId, { discountType: v, discount: "" })} />
@@ -384,6 +410,7 @@ const styles = StyleSheet.create({
   label: { fontSize: 14, fontWeight: "600", color: colors.charcoal },
   body: { fontSize: 14, color: colors.ink },
   muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
+  discounted: { fontSize: 15, fontWeight: "700", color: colors.success },
   itemRow: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
   picked: { backgroundColor: colors.warningBg },
   suggestion: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm, paddingHorizontal: spacing.sm, backgroundColor: colors.ivory, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line },

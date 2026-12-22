@@ -1,4 +1,4 @@
-export const EXPENSE_CATEGORIES = ["Transport", "Labour", "Electricity", "Food and tea", "Repairs", "Stationery", "Rent", "Other"] as const;
+export const EXPENSE_CATEGORIES = ["Transport","Mistri Commission", "Labour", "Electricity", "Food and tea", "Repairs", "Stationery", "Rent", "Other"] as const;
 export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];
 
 export type Expense = {

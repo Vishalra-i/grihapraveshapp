@@ -5,7 +5,9 @@ import { api, errorMessage } from "@/lib/api";
 import { filterStock, formatQty, stockTotals, type StockRow } from "@/lib/inventory";
 import { formatMoney } from "@/lib/sales";
 import { colors, spacing } from "@/lib/theme";
-import { Badge, Card, Field, Notice, Loader } from "./ui";
+import { Badge, Card, Field, Notice, Loader, PrimaryButton } from "./ui";
+
+const PAGE = 6;
 
 // Stock for one store. Store staff omit storeId (their own store). The superadmin passes the store to view.
 export function StockList({ storeId, onSelect, refreshKey = 0 }: {
@@ -18,6 +20,7 @@ export function StockList({ storeId, onSelect, refreshKey = 0 }: {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [lowOnly, setLowOnly] = useState(false);
+  const [shown, setShown] = useState(PAGE);
 
   const load = useCallback(async () => {
     try {
@@ -35,6 +38,12 @@ export function StockList({ storeId, onSelect, refreshKey = 0 }: {
   }, [load, refreshKey]);
 
   const visible = useMemo(() => (rows ? filterStock(rows, { search, lowOnly }) : []), [rows, search, lowOnly]);
+  const page = visible.slice(0, shown);
+
+  // Back to the first page whenever the search or filter changes.
+  useEffect(() => {
+    setShown(PAGE);
+  }, [search, lowOnly]);
   const lowCount = rows?.filter((r) => r.isLow).length ?? 0;
 
   if (rows === null && !error) return <Loader />;
@@ -67,7 +76,7 @@ export function StockList({ storeId, onSelect, refreshKey = 0 }: {
         </Card>
       ) : null}
 
-      {visible.map((row) => (
+      {page.map((row) => (
         <Pressable key={row.itemId} onPress={() => onSelect(row)} accessibilityRole="button" style={({ pressed }) => [styles.item, { opacity: pressed ? 0.85 : 1 }]}>
           <View style={styles.itemHead}>
             <View style={{ flex: 1 }}>
@@ -81,6 +90,13 @@ export function StockList({ storeId, onSelect, refreshKey = 0 }: {
           </View>
         </Pressable>
       ))}
+
+      {visible.length > shown ? (
+        <PrimaryButton title={`Show more (${visible.length - shown} left)`} variant="outline" onPress={() => setShown((n) => n + PAGE)} />
+      ) : null}
+      {visible.length > PAGE && shown > PAGE ? (
+        <PrimaryButton title="Show less" variant="outline" onPress={() => setShown(PAGE)} />
+      ) : null}
     </View>
   );
 }

@@ -94,3 +94,15 @@ describe("money and labels", () => {
     assert.equal(paymentLabel("upi"), "UPI");
   });
 });
+
+import { boxPriceAfterDiscount } from "../src/lib/sales";
+describe("box price after discount", () => {
+  it("works out the discounted box price for percent and amount", () => {
+    assert.equal(boxPriceAfterDiscount(118, "percent", "10"), 106.2);
+    assert.equal(boxPriceAfterDiscount(118, "amount", "11.8"), 106.2);
+  });
+  it("returns nothing when there is no valid discount", () => {
+    assert.equal(boxPriceAfterDiscount(118, "percent", ""), null);
+    assert.equal(boxPriceAfterDiscount(118, "amount", "500"), null);
+  });
+});
