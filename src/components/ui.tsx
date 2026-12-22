@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import {
+  Modal,
   ActivityIndicator,
   Pressable,
   ScrollView,
@@ -13,8 +14,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { colors, spacing } from "@/lib/theme";
-
-
 
 export function Screen({ title, subtitle, children, refreshControl }: {
   title?: string;
@@ -113,13 +112,12 @@ export function Notice({ kind, children }: { kind: "error" | "success" | "info";
 }
 
 export function Badge({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "good" | "warn" | "bad" }) {
-  const palettes = {
+  const palette = {
     neutral: { bg: "#ECE8E0", fg: colors.charcoal },
     good: { bg: colors.successBg, fg: colors.success },
     warn: { bg: colors.warningBg, fg: colors.warning },
     bad: { bg: colors.dangerBg, fg: colors.danger },
-  };
-  const palette = palettes[tone] ?? palettes.neutral;
+  }[tone];
   return (
     <View style={[styles.badge, { backgroundColor: palette.bg }]}>
       <Text style={[styles.badgeText, { color: palette.fg }]}>{label}</Text>
@@ -172,3 +170,18 @@ export const styles = StyleSheet.create({
   rowLabel: { color: colors.muted, fontSize: 14, flexShrink: 0 },
   rowValue: { color: colors.ink, fontSize: 14, fontWeight: "600", textAlign: "right", flexShrink: 1 },
 });
+
+// Popup for errors on a form. Shown in the middle of the screen, so the user cannot miss it.
+export function ErrorPopup({ message, onClose }: { message: string; onClose: () => void }) {
+  return (
+    <Modal visible={!!message} transparent animationType="fade" onRequestClose={onClose}>
+      <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.45)", alignItems: "center", justifyContent: "center", padding: 24 }}>
+        <View style={{ width: "100%", maxWidth: 420, backgroundColor: colors.white, borderRadius: 14, padding: 22, gap: 14 }}>
+          <Text style={{ fontSize: 17, fontWeight: "700", color: colors.danger }}>Please check</Text>
+          <Text style={{ fontSize: 15, lineHeight: 22, color: colors.ink }}>{message}</Text>
+          <PrimaryButton title="OK" onPress={onClose} />
+        </View>
+      </View>
+    </Modal>
+  );
+}

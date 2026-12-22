@@ -9,7 +9,7 @@ import {
   type Customer, type DiscountType, type PaymentMode,
 } from "@/lib/sales";
 import { colors, spacing } from "@/lib/theme";
-import { Card, Field, Loader, Notice, PrimaryButton, Screen } from "@/components/ui";
+import { Card, ErrorPopup, Field, Loader, Notice, PrimaryButton, Screen } from "@/components/ui";
 import { Chips } from "@/components/Chips";
 
 type CartLine = { item: StockRow; quantity: string; discountType: DiscountType; discount: string };
@@ -259,7 +259,7 @@ export default function NewSaleScreen() {
   return (
     <Screen title="New sale" subtitle={priceIncludesGst ? "Prices include GST." : "GST is added on top of the prices."}>
       <Stack.Screen options={{ title: "New sale" }} />
-      {error ? <Notice kind="error">{error}</Notice> : null}
+      <ErrorPopup message={error} onClose={() => setError("")} />
       {shortages.length > 0 ? (
         <Card>
           <Text style={styles.heading}>Not enough stock</Text>
