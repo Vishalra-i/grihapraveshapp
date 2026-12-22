@@ -111,13 +111,15 @@ export function Notice({ kind, children }: { kind: "error" | "success" | "info";
   );
 }
 
-export function Badge({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "good" | "warn" | "bad" }) {
-  const palette = {
-    neutral: { bg: "#ECE8E0", fg: colors.charcoal },
+export function Badge({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "good" | "warn" | "bad" | "info" }) {
+  const palettes = {
+    neutral: { bg: "#EEF2F7", fg: "#475569" },
     good: { bg: colors.successBg, fg: colors.success },
     warn: { bg: colors.warningBg, fg: colors.warning },
     bad: { bg: colors.dangerBg, fg: colors.danger },
-  }[tone];
+    info: { bg: "#EAF1FF", fg: colors.gold },
+  };
+  const palette = palettes[tone] ?? palettes.neutral;
   return (
     <View style={[styles.badge, { backgroundColor: palette.bg }]}>
       <Text style={[styles.badgeText, { color: palette.fg }]}>{label}</Text>
